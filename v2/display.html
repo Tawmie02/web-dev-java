@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Display All Entries</title>
+</head>
+<body>
+  <h1>All Submitted Entries</h1>
+  <ul id="entryList"></ul>
+
+  <script>
+    // Get all entries from localStorage
+    const entries = JSON.parse(localStorage.getItem('entries')) || [];
+
+    const entryList = document.getElementById('entryList');
+
+    // Loop through each entry and display it
+    entries.forEach(entry => {
+      const li = document.createElement('li');
+      li.textContent = `Name: ${entry.name}, Email: ${entry.email}`;
+      entryList.appendChild(li);
+    });
+  </script>
+</body>
+</html>
