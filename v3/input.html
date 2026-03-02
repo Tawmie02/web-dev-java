@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Input Form</title>
+</head>
+<body>
+  <h1>Enter your details</h1>
+  <form id="myForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" required><br><br>
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" required><br><br>
+    
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('myForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent default form submission
+
+      // Grab the input values
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const email = encodeURIComponent(document.getElementById('email').value);
+
+      // Redirect to display page with URL parameters
+      window.location.href = `display.html?name=${name}&email=${email}`;
+    });
+  </script>
+</body>
+</html>
